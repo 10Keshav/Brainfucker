@@ -25,7 +25,7 @@ fn build_bracket_map(program: &str) -> Vec<usize> {
     map
 }
 
-fn interpret(program: &str, input: &str) -> String {
+pub fn interpret(program: &str, input: &str) -> String {
     let mut tape = [0u8; 30000];
     let mut dp: usize = 0;
     let mut pc: usize = 0;

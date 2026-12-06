@@ -1,0 +1,21 @@
+* {
+  font-family: monospace;
+}
+
+textarea {
+  resize: none;
+}
+
+.texticle {
+  display: flex;
+  justify-content: center;
+  gap: 110px;
+}
+
+.buttons {
+  position: relative;
+  left: 20px;
+  top: 10px;
+  display: flex;
+  gap: 40px;
+}
