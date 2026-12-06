@@ -1,4 +1,6 @@
-var w = window.innerWidth;
+const form = document.querySelector("form");
+console.log(form);
 
-const textareas = (document.getElementsByTagName("textarea")[0].style.width =
-  `${w / 2 - 50}px`);
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+});
