@@ -1,6 +1,6 @@
 use std::io::{self, Write};
 
-fn build_bracket_map(program: &str) -> Vec<usize> {
+fn build_bracket_map(program: &str) -> Result<Vec<usize>, String> {
     let bytes = program.as_bytes();
     let len = bytes.len();
     let mut map = vec![0usize; len];
@@ -12,7 +12,7 @@ fn build_bracket_map(program: &str) -> Vec<usize> {
                 stack.push(i);
             }
             b']' => {
-                let open = stack.pop().expect("unmatched");
+                let open = stack.pop().ok_or("unmatched closing bracket")?;
                 map[open] = i;
                 map[i] = open;
             }
@@ -20,9 +20,9 @@ fn build_bracket_map(program: &str) -> Vec<usize> {
         }
     }
     if !stack.is_empty() {
-        panic!("unmatched [");
+        return Err("unmatched opening bracket".to_string());
     }
-    map
+    Ok(map)
 }
 
 pub fn interpret(program: &str, input: &str) -> String {
