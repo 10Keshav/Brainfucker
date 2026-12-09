@@ -1,4 +1,4 @@
-use std::io::{self, Write};
+// use std::io::{self, Write};
 
 fn build_bracket_map(program: &str) -> Result<Vec<usize>, String> {
     let bytes = program.as_bytes();
@@ -25,12 +25,12 @@ fn build_bracket_map(program: &str) -> Result<Vec<usize>, String> {
     Ok(map)
 }
 
-pub fn interpret(program: &str, input: &str) -> String {
+pub fn interpret(program: &str, input: &str) -> Result<String, String> {
     let mut tape = [0u8; 30000];
     let mut dp: usize = 0;
     let mut pc: usize = 0;
 
-    let bracket_map = build_bracket_map(program);
+    let bracket_map = build_bracket_map(program)?;
     let bytes = program.as_bytes();
 
     let mut res = String::new();
@@ -60,25 +60,25 @@ pub fn interpret(program: &str, input: &str) -> String {
         }
         pc += 1;
     }
-    res
+    Ok(res)
 }
 
-fn main() {
-    // let program = "++++++++[>++++[>++>+++>+++>+<<<<-]>+>+>->>+[<]<-]>>.>---.+++++++..+++.>>.<-.<.+++.------.--------.>>+.>++.";
-    print!("write: ");
-    io::stdout().flush().unwrap();
-
-    let mut program = String::new();
-    io::stdin().read_line(&mut program).expect("helo");
-
-    let mut input = String::new();
-
-    print!("input: ");
-    io::stdout().flush().unwrap();
-
-    io::stdin().read_line(&mut input).expect("helo ip");
-
-    let res = interpret(&program, &input);
-
-    println!("{res}");
-}
+// fn main() {
+//     // let program = "++++++++[>++++[>++>+++>+++>+<<<<-]>+>+>->>+[<]<-]>>.>---.+++++++..+++.>>.<-.<.+++.------.--------.>>+.>++.";
+//     print!("write: ");
+//     io::stdout().flush().unwrap();
+//
+//     let mut program = String::new();
+//     io::stdin().read_line(&mut program).expect("helo");
+//
+//     let mut input = String::new();
+//
+//     print!("input: ");
+//     io::stdout().flush().unwrap();
+//
+//     io::stdin().read_line(&mut input).expect("helo ip");
+//
+//     let res = interpret(&program, &input);
+//
+//     println!("{res:?}");
+// }
