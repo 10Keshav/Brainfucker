@@ -17,9 +17,9 @@ async fn handle_main_page() -> Html<&'static str> {
     Html(include_str!("../static/index.html"))
 }
 
-async fn handle_interpreter(Form(payload): Form<BFform>) -> Html<String> {
+async fn handle_interpreter(Form(payload): Form<BFform>) -> Result<Html<String>, String> {
     let res = interpreter::interpret(&payload.code, "");
-    Html(res)
+    Ok(Html(res?))
 }
 
 fn create_router() -> Router {
