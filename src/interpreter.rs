@@ -1,5 +1,7 @@
 // use std::io::{self, Write};
 
+const MAX_INSTRUCTIONS: usize = 10_000_000;
+
 fn build_bracket_map(program: &str) -> Result<Vec<usize>, String> {
     let bytes = program.as_bytes();
     let len = bytes.len();
@@ -36,8 +38,12 @@ pub fn interpret(program: &str, input: &str) -> Result<String, String> {
     let mut res = String::new();
 
     let mut input_iter = input.bytes();
+    // let mut opened: usize;
+    // let mut closed: usize;
+    let mut instr_cnt: usize = 0;
 
     while pc < bytes.len() {
+        // (opened, closed) = (pc, bracket_map[pc]);
         match bytes[pc] {
             b'>' => dp += 1,
             b'<' => dp -= 1,
@@ -54,10 +60,29 @@ pub fn interpret(program: &str, input: &str) -> Result<String, String> {
 
             b'[' if tape[dp] == 0 => pc = bracket_map[pc],
 
-            b']' if tape[dp] != 0 => pc = bracket_map[pc],
-
+            b']' if tape[dp] != 0 => {
+                instr_cnt += 1;
+                if instr_cnt > MAX_INSTRUCTIONS {
+                    return Err("infinite loop probably".to_string());
+                }
+                pc = bracket_map[pc];
+            }
             _ => {}
         }
+        // if instr_cnt > MAX_INSTRUCTIONS {
+        //     return Err("infinite loop probably".to_string());
+        // }
+        // instr_cnt += (opened, closed)==(pc,bracket_map[pc]) || (closed,opened)==(pc,bracket_map[pc])
+        // if (bytes[pc] == b'[' && tape[dp] == 0) || (bytes[pc] == b']' && tape[dp] != 0) {
+        //     if (opened, closed) == (pc, bracket_map[pc])
+        //         || (closed, opened) == (pc, bracket_map[pc])
+        //     {
+        //         instr_cnt += 1;
+        //     }
+        //     if instr_cnt > MAX_INSTRUCTIONS {
+        //         return Err("infinite loop probably".to_string());
+        //     }
+        // }
         pc += 1;
     }
     Ok(res)
