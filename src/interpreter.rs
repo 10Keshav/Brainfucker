@@ -26,7 +26,9 @@ fn build_bracket_map(program: &str) -> Result<Vec<usize>, String> {
     }
     Ok(map)
 }
-
+/*
+++++++++[>++++[>++>+++>+++>+<<<<-]>+>+>->>+[<]<-]>>.>---.+++++++..+++.>>.<-.<.+++.------.--------.>>+.>++.
+*/
 pub fn interpret(program: &str, input: &str) -> Result<String, String> {
     let mut tape = [0u8; 30000];
     let mut dp: usize = 0;
@@ -38,9 +40,8 @@ pub fn interpret(program: &str, input: &str) -> Result<String, String> {
     let mut res = String::new();
 
     let mut input_iter = input.bytes();
-    // let mut opened: usize;
-    // let mut closed: usize;
-    let mut instr_cnt: usize = 0;
+
+    let mut loop_cnt = vec![0; bytes.len()];
 
     while pc < bytes.len() {
         // (opened, closed) = (pc, bracket_map[pc]);
@@ -61,28 +62,14 @@ pub fn interpret(program: &str, input: &str) -> Result<String, String> {
             b'[' if tape[dp] == 0 => pc = bracket_map[pc],
 
             b']' if tape[dp] != 0 => {
-                instr_cnt += 1;
-                if instr_cnt > MAX_INSTRUCTIONS {
+                loop_cnt[bracket_map[pc]] += 1;
+                if loop_cnt[bracket_map[pc]] > MAX_INSTRUCTIONS {
                     return Err("infinite loop probably".to_string());
                 }
                 pc = bracket_map[pc];
             }
             _ => {}
         }
-        // if instr_cnt > MAX_INSTRUCTIONS {
-        //     return Err("infinite loop probably".to_string());
-        // }
-        // instr_cnt += (opened, closed)==(pc,bracket_map[pc]) || (closed,opened)==(pc,bracket_map[pc])
-        // if (bytes[pc] == b'[' && tape[dp] == 0) || (bytes[pc] == b']' && tape[dp] != 0) {
-        //     if (opened, closed) == (pc, bracket_map[pc])
-        //         || (closed, opened) == (pc, bracket_map[pc])
-        //     {
-        //         instr_cnt += 1;
-        //     }
-        //     if instr_cnt > MAX_INSTRUCTIONS {
-        //         return Err("infinite loop probably".to_string());
-        //     }
-        // }
         pc += 1;
     }
     Ok(res)
