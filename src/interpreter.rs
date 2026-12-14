@@ -30,7 +30,7 @@ fn build_bracket_map(program: &str) -> Result<Vec<usize>, String> {
 ++++++++[>++++[>++>+++>+++>+<<<<-]>+>+>->>+[<]<-]>>.>---.+++++++..+++.>>.<-.<.+++.------.--------.>>+.>++.
 */
 pub fn interpret(program: &str, input: &str) -> Result<String, String> {
-    let mut tape = [0u8; 30000];
+    let mut tape = [0u8; 30_000];
     let mut dp: usize = 0;
     let mut pc: usize = 0;
 
@@ -44,10 +44,19 @@ pub fn interpret(program: &str, input: &str) -> Result<String, String> {
     let mut loop_cnt = vec![0; bytes.len()];
 
     while pc < bytes.len() {
-        // (opened, closed) = (pc, bracket_map[pc]);
         match bytes[pc] {
-            b'>' => dp += 1,
-            b'<' => dp -= 1,
+            b'>' => {
+                if dp >= tape.len() - 1 {
+                    return Err("index overflow".to_string());
+                }
+                dp += 1;
+            }
+            b'<' => {
+                if dp == 0 {
+                    return Err("index underflow".to_string());
+                }
+                dp -= 1;
+            }
             b'+' => tape[dp] = tape[dp].wrapping_add(1),
             b'-' => tape[dp] = tape[dp].wrapping_sub(1),
             // b'.' => print!("{} ", tape[dp] as u8),
