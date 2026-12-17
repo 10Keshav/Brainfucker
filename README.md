@@ -1,6 +1,6 @@
 ## TODO 
-1. Asks for input when a `,` is parsed, already given
-2. Clear button
+- [ ] Implement interactive input: prompt the user for a character whenever `,` is encountered, instead of requiring pre-supplied input.
+- [ ] Clear button
 
 # Brainfucker
 
