@@ -37,3 +37,4 @@ areas.forEach((textarea) => {
     }
   });
 });
+form.requestSubmit();
