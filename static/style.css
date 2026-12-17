@@ -1,23 +1,83 @@
 * {
+  box-sizing: border-box;
   font-family: monospace;
 }
 
-/* textarea { */
-/* resize: none; */
-/* width: 400px; */
-/* height: 300px; */
-/* } */
-
-.texticle {
-  display: flex;
-  justify-content: center;
-  gap: 110px;
+body {
+  margin: 0;
+  padding: 16px;
+  min-height: 100vh;
+  background: #111;
+  color: #eaeaea;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 12px;
 }
 
-.buttons {
-  position: relative;
-  left: 20px;
-  top: 10px;
+h1 {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+form {
   display: flex;
-  gap: 40px;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+textarea {
+  width: 100%;
+  background: #1a1a1a;
+  color: #eaeaea;
+  border: 1px solid #333;
+  padding: 10px;
+  resize: vertical;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: #666;
+}
+
+textarea.input {
+  flex: 1;
+  min-height: 280px;
+}
+
+textarea.stdin {
+  min-height: 90px;
+}
+
+button {
+  align-self: flex-start;
+  background: #1a1a1a;
+  color: #eaeaea;
+  border: 1px solid #333;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: #666;
+}
+
+section {
+  min-width: 0;
+  display: flex;
+}
+
+#output {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  padding: 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow: auto;
 }
