@@ -10,6 +10,7 @@ mod interpreter;
 
 #[derive(Deserialize)]
 struct BFform {
+    input: String,
     code: String,
 }
 
@@ -18,7 +19,7 @@ async fn handle_main_page() -> Html<&'static str> {
 }
 
 async fn handle_interpreter(Form(payload): Form<BFform>) -> Result<Html<String>, String> {
-    let res = interpreter::interpret(&payload.code, "");
+    let res = interpreter::interpret(&payload.code, &payload.input);
     Ok(Html(res?))
 }
 
