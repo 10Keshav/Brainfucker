@@ -2,9 +2,11 @@
   font-family: monospace;
 }
 
-textarea {
-  resize: none;
-}
+/* textarea { */
+/* resize: none; */
+/* width: 400px; */
+/* height: 300px; */
+/* } */
 
 .texticle {
   display: flex;
