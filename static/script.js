@@ -15,12 +15,13 @@ form.addEventListener("submit", async (event) => {
   console.log("Status:", response.status);
   console.log("OK:", response.ok);
 
-  // if (!response.ok) {
-  //   document.querySelector("#output").textContent = await response.text();
-  //   return;
-  // }
-
   const result = await response.text();
+
+  if (!response.ok) {
+    document.querySelector("#output").textContent = "Error: " + result;
+    return;
+  }
+
   console.log(result);
 
   document.querySelector("#output").textContent = result;
