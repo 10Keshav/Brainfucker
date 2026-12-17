@@ -1,5 +1,6 @@
 use axum::{
     Form, Router,
+    http::StatusCode,
     response::Html,
     routing::{get, post},
 };
@@ -18,9 +19,14 @@ async fn handle_main_page() -> Html<&'static str> {
     Html(include_str!("../static/index.html"))
 }
 
-async fn handle_interpreter(Form(payload): Form<BFform>) -> Result<Html<String>, String> {
+async fn handle_interpreter(
+    Form(payload): Form<BFform>,
+) -> Result<Html<String>, (StatusCode, String)> {
     let res = interpreter::interpret(&payload.code, &payload.input);
-    Ok(Html(res?))
+    match res {
+        Ok(op) => Ok(Html(op)),
+        Err(e) => Err((StatusCode::BAD_REQUEST, e)),
+    }
 }
 
 fn create_router() -> Router {
