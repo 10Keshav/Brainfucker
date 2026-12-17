@@ -1,6 +1,12 @@
 ## TODO 
+<<<<<<< HEAD
 - [ ] Implement interactive input: prompt the user for a character whenever `,` is encountered, instead of requiring pre-supplied input.
 - [ ] Clear button
+=======
+1. Add screenshot + 
+2. Asks for input when a `,` is parsed, already given
+3. Clear button
+>>>>>>> 716206e (readme todo)
 
 # Brainfucker
 
