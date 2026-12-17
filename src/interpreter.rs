@@ -1,6 +1,4 @@
-// use std::io::{self, Write};
-
-const MAX_INSTRUCTIONS: usize = 10_000_000;
+const MAX_LOOP_ITERATIONS: usize = 10_000_000;
 
 fn build_bracket_map(program: &str) -> Result<Vec<usize>, String> {
     let bytes = program.as_bytes();
@@ -14,7 +12,7 @@ fn build_bracket_map(program: &str) -> Result<Vec<usize>, String> {
                 stack.push(i);
             }
             b']' => {
-                let open = stack.pop().ok_or("unmatched closing bracket")?;
+                let open = stack.pop().ok_or("Unmatched Closing Bracket")?;
                 map[open] = i;
                 map[i] = open;
             }
@@ -22,7 +20,7 @@ fn build_bracket_map(program: &str) -> Result<Vec<usize>, String> {
         }
     }
     if !stack.is_empty() {
-        return Err("unmatched opening bracket".to_string());
+        return Err("Unmatched Opening Bracket".to_string());
     }
     Ok(map)
 }
@@ -47,13 +45,13 @@ pub fn interpret(program: &str, input: &str) -> Result<String, String> {
         match bytes[pc] {
             b'>' => {
                 if dp >= tape.len() - 1 {
-                    return Err("index overflow".to_string());
+                    return Err("Index Overflow".to_string());
                 }
                 dp += 1;
             }
             b'<' => {
                 if dp == 0 {
-                    return Err("index underflow".to_string());
+                    return Err("Index Underflow".to_string());
                 }
                 dp -= 1;
             }
@@ -72,8 +70,8 @@ pub fn interpret(program: &str, input: &str) -> Result<String, String> {
 
             b']' if tape[dp] != 0 => {
                 loop_cnt[bracket_map[pc]] += 1;
-                if loop_cnt[bracket_map[pc]] > MAX_INSTRUCTIONS {
-                    return Err("infinite loop probably".to_string());
+                if loop_cnt[bracket_map[pc]] > MAX_LOOP_ITERATIONS {
+                    return Err("Too many loops".to_string());
                 }
                 pc = bracket_map[pc];
             }
@@ -83,23 +81,3 @@ pub fn interpret(program: &str, input: &str) -> Result<String, String> {
     }
     Ok(res)
 }
-
-// fn main() {
-//     // let program = "++++++++[>++++[>++>+++>+++>+<<<<-]>+>+>->>+[<]<-]>>.>---.+++++++..+++.>>.<-.<.+++.------.--------.>>+.>++.";
-//     print!("write: ");
-//     io::stdout().flush().unwrap();
-//
-//     let mut program = String::new();
-//     io::stdin().read_line(&mut program).expect("helo");
-//
-//     let mut input = String::new();
-//
-//     print!("input: ");
-//     io::stdout().flush().unwrap();
-//
-//     io::stdin().read_line(&mut input).expect("helo ip");
-//
-//     let res = interpret(&program, &input);
-//
-//     println!("{res:?}");
-// }
